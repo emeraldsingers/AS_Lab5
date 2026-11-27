@@ -17,7 +17,7 @@ class News(val title: String, val text: String, val image: Int, startLikes: Int)
         Comment("Максим Лапіка", "Дуже цікава новина, дякую!", R.drawable.me, 4),
         Comment("Надія", "Не знала про це, добре що написали.", R.drawable.friend1, 2),
         Comment("Марія", "Сподіваюсь, що так і буде далі.", R.drawable.friend2, 7),
-        Comment("Кирило", "Круто, піду подивлюсь сама.", R.drawable.friend3, 0)
+        Comment("Кирило", "Круто, піду подивлюсь сам.", R.drawable.friend3, 0)
     )
 }
 
