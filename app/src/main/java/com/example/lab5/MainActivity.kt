@@ -1,5 +1,6 @@
 package com.example.lab5
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -30,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -54,8 +56,8 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.padding(16.dp)
                 )
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    for (item in newsList) {
-                        NewsRow(item)
+                    for (i in newsList.indices) {
+                        NewsRow(newsList[i], i)
                     }
                     Spacer(Modifier.height(16.dp))
                 }
@@ -65,13 +67,19 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun NewsRow(item: News) {
+fun NewsRow(item: News, index: Int) {
+    val context = LocalContext.current
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(Color.White)
+            .clickable {
+                val intent = Intent(context, DetailActivity::class.java)
+                intent.putExtra("index", index)
+                context.startActivity(intent)
+            }
             .padding(12.dp)
     ) {
         Box(
