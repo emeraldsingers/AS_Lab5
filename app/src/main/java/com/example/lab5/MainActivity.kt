@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,6 +21,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -90,6 +93,32 @@ fun NewsRow(item: News) {
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
+            Spacer(Modifier.height(8.dp))
+            LikeRow(item)
         }
+    }
+}
+
+@Composable
+fun LikeRow(item: News) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.clickable {
+            if (item.liked) {
+                item.liked = false
+                item.likes = item.likes - 1
+            } else {
+                item.liked = true
+                item.likes = item.likes + 1
+            }
+        }
+    ) {
+        if (item.liked) {
+            Icon(Icons.Default.Favorite, contentDescription = null, tint = Color(0xFFE91E63))
+        } else {
+            Icon(Icons.Default.FavoriteBorder, contentDescription = null, tint = Color.Gray)
+        }
+        Spacer(Modifier.width(4.dp))
+        Text(text = item.likes.toString(), fontSize = 14.sp)
     }
 }
