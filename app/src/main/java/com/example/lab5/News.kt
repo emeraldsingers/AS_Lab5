@@ -6,9 +6,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 
+class Comment(val name: String, val text: String, val color: Color, startLikes: Int) {
+    var likes by mutableIntStateOf(startLikes)
+    var liked by mutableStateOf(false)
+}
+
 class News(val title: String, val text: String, val color: Color, startLikes: Int) {
     var likes by mutableIntStateOf(startLikes)
     var liked by mutableStateOf(false)
+    val comments = listOf(
+        Comment("Максим Лапіка", "Дуже цікава новина, дякую!", Color(0xFF3F51B5), 4),
+        Comment("Олена", "Не знала про це, добре що написали.", Color(0xFFE91E63), 2),
+        Comment("Андрій", "Сподіваюсь, що так і буде далі.", Color(0xFF009688), 7),
+        Comment("Ірина", "Круто, піду подивлюсь сама.", Color(0xFFFF9800), 0)
+    )
 }
 
 val longText = "Це повний текст новини. Він доволі довгий, тому в списку його обрізає до двох рядків, а на екрані деталей його видно повністю. " +
